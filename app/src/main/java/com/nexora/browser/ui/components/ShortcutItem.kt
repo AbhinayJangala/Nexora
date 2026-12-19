@@ -1,9 +1,9 @@
 package com.nexora.browser.ui.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -22,33 +22,36 @@ fun ShortcutItem(
     Column(
         horizontalAlignment = Alignment.CenterHorizontally,
         modifier = Modifier
-            .width(72.dp)
-            .clip(CircleShape)
+            .width(80.dp)
+            .clip(RoundedCornerShape(16.dp))
             .clickable { onClick() }
-            .padding(4.dp)
+            .padding(8.dp)
     ) {
-        Box(
-            modifier = Modifier
-                .size(56.dp)
-                .background(
-                    color = Color(0xFF1E2026),
-                    shape = CircleShape
-                ),
-            contentAlignment = Alignment.Center
+        Surface(
+            modifier = Modifier.size(56.dp),
+            shape = RoundedCornerShape(16.dp),
+            color = Color(0xFF1E293B),
+            tonalElevation = 4.dp,
+            shadowElevation = 2.dp
         ) {
-            Text(
-                text = websiteName.first().toString(),
-                color = Color(0xFF60A5FA),
-                fontSize = 20.sp,
-                fontWeight = FontWeight.Bold
-            )
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Text(
+                    text = websiteName.first().toString(),
+                    color = Color(0xFF38BDF8),
+                    fontSize = 22.sp,
+                    fontWeight = FontWeight.Bold
+                )
+            }
         }
 
-        Spacer(modifier = Modifier.height(6.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
         Text(
             text = websiteName,
-            color = Color(0xFFD1D5DB),
+            color = Color(0xFFE2E8F0),
             fontSize = 12.sp,
             maxLines = 1,
             fontWeight = FontWeight.Medium
