@@ -4,8 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.navigation.compose.rememberNavController
+import com.nexora.browser.navigation.NavGraph
 import com.nexora.browser.ui.theme.NEXORATheme
-import com.nexora.browser.ui.screens.home.HomeScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -13,7 +14,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             NEXORATheme {
-                HomeScreen()
+                val navController = rememberNavController()
+                NavGraph(navController = navController)
             }
         }
     }

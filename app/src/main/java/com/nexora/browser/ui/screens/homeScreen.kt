@@ -18,7 +18,9 @@ import com.nexora.browser.ui.components.SearchBar
 import com.nexora.browser.ui.components.ShortcutItem
 
 @Composable
-fun HomeScreen() {
+fun HomeScreen(
+    onOpenWebsite: (String) -> Unit
+) {
     var searchQuery by remember {
         mutableStateOf("")
     }
@@ -76,8 +78,11 @@ fun HomeScreen() {
                 onQueryChange = {
                     searchQuery = it
                 },
-                onSearch = { _ ->
-                    // Browser navigation will be implemented later.
+                onSearch = { query ->
+                    if(query.isNotBlank()) {
+                        onOpenWebsite(query)
+                    }
+
                 }
             )
 
@@ -100,7 +105,7 @@ fun HomeScreen() {
                     ShortcutItem(
                         websiteName = website.name,
                         onClick = {
-                            // Browser navigation will be implemented later.
+                            onOpenWebsite(website.url)
                         }
                     )
                 }
